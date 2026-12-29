@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuenta regresiva</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Georgia", "Times New Roman", serif;
+      background: transparent;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 12px;
+      color: #2b262d;
+    }
+    .countdown-wrap {
+      text-align: center;
+      width: 100%;
+      max-width: 520px;
+    }
+    .label-top {
+      font-style: italic;
+      font-size: 1rem;
+      color: #6b5f6e;
+      margin-bottom: 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .box {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(155, 142, 165, 0.45);
+      border-radius: 12px;
+      padding: 12px 6px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 6px 18px rgba(43, 38, 45, 0.08);
+    }
+    .num {
+      font-size: clamp(1.6rem, 6vw, 2.5rem);
+      font-weight: 600;
+      letter-spacing: 1px;
+      line-height: 1.05;
+      color: #1f1b22;
+    }
+    .unit {
+      margin-top: 6px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #6f6473;
+    }
+    .done {
+      font-size: 1.2rem;
+      padding: 16px;
+      color: #3d3340;
+    }
+  </style>
+</head>
+<body>
+  <div class="countdown-wrap">
+    <div class="label-top">Sólo faltan</div>
+    <div class="grid" id="countdown" aria-live="polite">
+      <div class="box"><div class="num" id="days">00</div><div class="unit">Días</div></div>
+      <div class="box"><div class="num" id="hours">00</div><div class="unit">Horas</div></div>
+      <div class="box"><div class="num" id="minutes">00</div><div class="unit">Minutos</div></div>
+      <div class="box"><div class="num" id="seconds">00</div><div class="unit">Segundos</div></div>
+    </div>
+  </div>
+
+  <script>
+    // Ajusta la hora si tu celebración religiosa empieza a otra hora (ej. 14:00:00)
+    const targetDate = new Date("2027-01-23T14:00:00-06:00").getTime();
+
+    const elDays = document.getElementById("days");
+    const elHours = document.getElementById("hours");
+    const elMinutes = document.getElementById("minutes");
+    const elSeconds = document.getElementById("seconds");
+    const container = document.getElementById("countdown");
+
+    function pad(n) {
+      return String(Math.max(0, n)).padStart(2, "0");
+    }
+
+    function updateCountdown() {
+      const diff = targetDate - Date.now();
+      if (diff <= 0) {
+        container.innerHTML = '<div class="done" style="grid-column: 1 / -1;">¡Hoy es el gran día!</div>';
+        return;
+      }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      elDays.textContent = pad(days);
+      elHours.textContent = pad(hours);
+      elMinutes.textContent = pad(minutes);
+      elSeconds.textContent = pad(seconds);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
